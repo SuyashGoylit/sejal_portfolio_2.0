@@ -1,0 +1,56 @@
+import { site } from "@/lib/site";
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-navy/25 bg-pink px-6 py-8 md:px-12">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <span className="text-[13px] text-navy/70">
+          &copy; {site.copyrightYear} {site.name}
+        </span>
+
+        <div className="flex items-center gap-6">
+          <a
+            href={site.linkedin.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex items-center gap-2 text-[13px] text-navy transition-colors hover:text-navy/70"
+          >
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="h-4 w-4"
+            >
+              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.78 0-2.05 1.38-2.05 2.8V21h-4V9z" />
+            </svg>
+            LinkedIn
+          </a>
+
+          <a
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Email"
+            className="inline-flex items-center gap-2 text-[13px] text-navy transition-colors hover:text-navy/70"
+          >
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            Email
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

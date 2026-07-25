@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — romantic cream + raspberry (token names are legacy).
+     navy* = cream/blush surfaces, pink* = raspberry ink. Ref: nextpure set. */
+  --color-navy: #f7e6cd; /* page background — cream (#F7E6CD) */
+  --color-navy-hover: #f0d8b4; /* card / link hover — deeper cream */
+  --color-navy-muted: #eccabf; /* alternate skill-tag background — blush (#ECCABF) */
+  --color-pink: #a8465a; /* accent / inverted-band background — deep raspberry */
+  --color-pink-light: #b55163; /* primary text / ink — raspberry (#B55163) */
+
+  /* Font families — resolve to the next/font CSS variables set in layout.tsx */
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-display: var(--font-baloo), cursive;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-navy);
+  color: var(--color-pink-light);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@layer base {
+  a {
+    color: var(--color-pink-light);
+  }
+}
+
+::selection {
+  background: var(--color-pink);
+  color: var(--color-navy);
+}
+
+/* Honour reduced-motion: reveal elements appear instantly, no transition. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none !important;
+  }
+}
+
+/* Subtle idle drift for the skills word cloud. Amplitude/speed/phase are set
+   per-word via CSS variables so the words float independently (organic, not
+   synchronised). */
+@keyframes skillFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg));
+  }
+}
+
+.skill-float {
+  animation: skillFloat var(--fd, 6s) ease-in-out var(--fdelay, 0s) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-float {
+    animation: none;
+  }
+}
