@@ -4,7 +4,7 @@
  * data.
  *
  * Entries are ordered oldest → newest; that order drives the left → right
- * placement of the columns.
+ * placement of the columns
  */
 
 export type Role = {
