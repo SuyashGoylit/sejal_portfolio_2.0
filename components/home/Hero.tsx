@@ -18,7 +18,7 @@ export default function Hero() {
         duration={850}
         className="absolute right-[7%] top-28 z-[6] rotate-[3deg] font-hand text-[24px] font-semibold text-pink-light/85"
       >
-        3 years in, still curious
+        Turning complexity into clarity.
       </Reveal>
 
       {/* "this is" kicker */}
