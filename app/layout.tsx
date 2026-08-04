@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Newsreader, Baloo_2, Caveat } from "next/font/google";
 import Nav from "@/components/Nav";
-import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Sejal Vijay",
   },
   description:
-    "Four years (and counting) turning dense technical detail into content people actually want to read. Technical content writer based in Bengaluru, India.",
+    "Complicated tech, explained like a person, not a spec sheet. Technical content writer based in Bengaluru, India.",
   keywords: [
     "technical content writer",
     "content writing",
@@ -67,7 +66,6 @@ export default function RootLayout({
         </noscript>
         <Nav />
         {children}
-        <ContactSection />
         <Footer />
       </body>
     </html>

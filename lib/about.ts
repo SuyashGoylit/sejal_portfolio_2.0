@@ -1,31 +1,19 @@
 /**
  * About-page content. Short, fixed copy → typed strings (promote `lede`/`body`
  * to an MDX file later if the bio grows into rich multi-paragraph text).
- * The skill tag colours are presentation — alternated by index in SkillCloud.
  *
- * NOTE: `lede` and `body` are placeholders from the design. Replace with
- * Sejal's real story when available.
+ * `lede` is the opening claim, set large in serif italic; `body` is the rest of
+ * the same paragraph at reading size.
  */
 
 export type About = {
   lede: string;
   body: string;
-  skills: string[];
 };
 
 export const about: About = {
   lede:
-    "Placeholder bio — a couple of sentences on who I am, what got me into technical content, and what I care about as a writer.",
+    "I'm a technical content writer with over three years of experience, and I make complex, technical subject matter into writing people actually want to read.",
   body:
-    "Placeholder paragraph — more detail on my background, the kinds of technical subjects I enjoy writing about, and how I like to work with product and engineering teams. Replace this with your real story whenever you're ready.",
-  skills: [
-    "Technical Documentation",
-    "B2B Blogging",
-    "Thought Leadership",
-    "SEO Writing",
-    "Content Strategy",
-    "Editing",
-    "API Docs",
-    "Whitepapers",
-  ],
+    "I started in real estate and brand building, and that's where I learned to write for an audience that doesn't share your background, and make something unfamiliar worth paying attention to. I bring that same instinct into B2B writing today. Long-form blogs, white papers, case studies, newsletters, and thought leadership pieces for founders and CEOs. I write about cloud infrastructure, cybersecurity, SaaS, and enterprise tech, the areas where getting it wrong is easy, and getting it right actually matters. I work closely with product and engineering teams, and I know good technical writing starts with asking the right questions before writing a single line. That's what I do. That's what I'm good at.",
 };

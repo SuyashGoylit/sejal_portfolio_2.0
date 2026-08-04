@@ -69,7 +69,7 @@ export default function GreetingIntro() {
       style={{ transform, opacity, transition, willChange: "transform, opacity" }}
       className="absolute left-[6%] top-24 z-[6] max-w-[250px] font-hand text-[26px] font-semibold leading-snug text-pink-light"
     >
-      Hi &mdash; since you&apos;re new here, let me be your guide.
+      Hi, since you&apos;re new here, let me be your guide.
     </div>
   );
 }

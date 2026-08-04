@@ -64,12 +64,12 @@ export default function Nav() {
           })}
         </div>
 
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className="ml-1 hidden rounded-full bg-pink px-4 py-2 text-sm font-semibold text-navy no-underline transition-colors hover:bg-pink-light sm:inline-flex"
         >
           Get in Touch
-        </a>
+        </Link>
       </nav>
     </div>
   );
