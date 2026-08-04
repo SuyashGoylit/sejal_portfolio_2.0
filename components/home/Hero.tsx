@@ -51,13 +51,18 @@ export default function Hero() {
         immediate
         delay={2250}
         duration={900}
-        className="relative z-[5] mt-[-22%] w-[min(320px,58vw)]"
+        className="relative z-[5] mt-[calc(-0.29*min(320px,58vw))] w-[min(320px,58vw)]"
       >
+        {/* Soft raspberry halo so she separates from the cream */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-[34%] -z-10 h-[58%] w-[78%] -translate-x-1/2 rounded-full bg-pink/15 blur-[70px]"
+        />
         <Image
-          src="/images/sejal-cutout.png"
+          src="/images/sejal-hero.webp"
           alt={site.name}
-          width={433}
-          height={577}
+          width={900}
+          height={1261}
           priority
           className="h-full w-full object-contain [filter:drop-shadow(0_30px_45px_rgba(181,81,99,0.28))]"
         />
