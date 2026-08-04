@@ -7,7 +7,7 @@ import { getWorkByCategory } from "@/lib/work";
 export const metadata: Metadata = {
   title: "Work Samples",
   description:
-    "Selected writing — B2B blogs, scripts, newsletters, SOPs and thought-leadership pieces by Sejal Vijay.",
+    "A running archive of my writing, grouped by the kind of work — by Sejal Vijay.",
 };
 
 export default function WorkSamplesPage() {
@@ -18,7 +18,7 @@ export default function WorkSamplesPage() {
       <PageHero
         eyebrow="Selected Writing"
         title="Work Samples"
-        description="A mix of scripts, B2B blogs, newsletters and long-form business writing — grouped by the kind of work."
+        description="A running archive of my writing, grouped by the kind of work."
       />
 
       <div className="mx-auto max-w-[1100px] px-6 pb-[120px] pt-[90px] md:px-12">

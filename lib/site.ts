@@ -12,7 +12,7 @@ export const site = {
   name: "Sejal Vijay",
   role: "Technical Content Writer",
   tagline:
-    "Three years (and counting) turning dense technical detail into content people actually want to read — currently doing it at company #3.",
+    "Complicated tech, explained like a person, not a spec sheet. No jargon marathon, just content worth finishing.",
   location: "Bengaluru, India",
   email: "sejalvijaygracy12@gmail.com",
   linkedin: {
@@ -23,12 +23,12 @@ export const site = {
   /** Copy for the Get in Touch section (rendered before the footer). */
   contact: {
     eyebrow: "Get in Touch",
-    tagline: "Let's talk about your next technical story.",
-    cta: "Work together",
+    tagline: "Open to opportunities and conversations.",
+    cta: "Say Hello",
   },
   /** Primary nav links (the "Get in Touch" CTA is rendered separately). */
   nav: [
-    { label: "Experience", href: "/#experience" },
+    { label: "About", href: "/about" },
     { label: "Work Samples", href: "/work" },
   ] satisfies NavLink[],
 } as const;

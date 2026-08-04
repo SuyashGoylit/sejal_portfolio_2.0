@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import SkillCloud from "@/components/about/SkillCloud";
 import { about } from "@/lib/about";
 import { site } from "@/lib/site";
 
@@ -19,13 +18,15 @@ export default function AboutPage() {
 
       <section className="mx-auto grid max-w-[1100px] gap-16 px-6 pb-[100px] pt-[90px] md:grid-cols-[320px_1fr] md:px-12">
         <Reveal>
-          <div className="flex aspect-[4/5] w-full items-end justify-center bg-pink p-5">
+          {/* Pink block acts as a mat around the photo, which fills the inset. */}
+          <div className="aspect-[4/5] w-full bg-pink p-5">
             <Image
-              src="/images/sejal-cutout.png"
+              src="/images/sejal-about.jpg"
               alt={site.name}
-              width={433}
-              height={577}
-              className="h-full w-full object-contain"
+              width={1200}
+              height={1600}
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="h-full w-full object-cover"
             />
           </div>
         </Reveal>
@@ -41,16 +42,9 @@ export default function AboutPage() {
           <Reveal
             as="p"
             delay={220}
-            className="m-0 mb-10 max-w-[620px] text-base leading-[1.7] text-pink-light/75"
+            className="m-0 max-w-[620px] text-base leading-[1.7] text-pink-light/75"
           >
             {about.body}
-          </Reveal>
-
-          <Reveal delay={320}>
-            <div className="mb-4 text-[13px] uppercase tracking-[0.1em] text-pink-light/60">
-              Skills &amp; Tools
-            </div>
-            <SkillCloud skills={about.skills} />
           </Reveal>
         </div>
       </section>

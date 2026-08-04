@@ -21,7 +21,7 @@ export default function SkillsList() {
           Skills
         </div>
         <h2 className="m-0 font-serif text-[42px] font-medium italic text-pink-light">
-          What I&apos;ve learned
+          What the work has taught me
         </h2>
         <div className="mx-auto mt-5 h-2.5 w-[60px] bg-pink" />
       </Reveal>
