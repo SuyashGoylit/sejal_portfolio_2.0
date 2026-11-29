@@ -69,25 +69,27 @@ export default async function WorkDetailPage({
           <h1 className="m-0 font-serif text-4xl font-medium italic leading-tight text-pink-light md:text-5xl">
             {meta.title}
           </h1>
-          <p className="mt-4 max-w-[600px] text-base leading-relaxed text-pink-light">
+          <p className="mt-4 text-base leading-relaxed text-pink-light">
             {meta.description}
           </p>
         </div>
       </section>
 
-      <article className="mx-auto max-w-[760px] px-6 pb-[120px] pt-16 md:px-12">
-        {content}
+      <article className="px-6 pb-[120px] pt-16 md:px-12">
+        <div className="mx-auto max-w-[760px]">
+          {content}
 
-        {meta.externalUrl && (
-          <a
-            href={meta.externalUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-12 inline-block bg-pink px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-navy no-underline transition-colors hover:bg-pink-light"
-          >
-            Read the original &rarr;
-          </a>
-        )}
+          {meta.externalUrl && (
+            <a
+              href={meta.externalUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-12 inline-block bg-pink px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-navy no-underline transition-colors hover:bg-pink-light"
+            >
+              Read the original &rarr;
+            </a>
+          )}
+        </div>
       </article>
     </>
   );

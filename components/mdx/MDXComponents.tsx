@@ -25,13 +25,13 @@ export const mdxComponents = {
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
     <p
-      className="my-5 max-w-[65ch] text-[16.5px] leading-relaxed text-pink-light/80"
+      className="my-5 text-[16.5px] leading-relaxed text-pink-light/80"
       {...props}
     />
   ),
   blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
     <blockquote
-      className="my-6 max-w-[65ch] border-l-2 border-pink py-1 pl-5 font-serif text-lg italic text-pink [&>p]:my-0 [&>p]:max-w-none [&>p]:text-pink"
+      className="my-6 border-l-2 border-pink py-1 pl-5 font-serif text-lg italic text-pink [&>p]:my-0 [&>p]:text-pink"
       {...props}
     />
   ),
@@ -44,13 +44,13 @@ export const mdxComponents = {
   em: (props: ComponentPropsWithoutRef<"em">) => <em className="italic" {...props} />,
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
     <ul
-      className="my-5 max-w-[65ch] list-disc space-y-2 pl-6 text-[16.5px] leading-relaxed text-pink-light/80 marker:text-pink"
+      className="my-5 list-disc space-y-2 pl-6 text-[16.5px] leading-relaxed text-pink-light/80 marker:text-pink"
       {...props}
     />
   ),
   ol: (props: ComponentPropsWithoutRef<"ol">) => (
     <ol
-      className="my-5 max-w-[65ch] list-decimal space-y-2 pl-6 text-[16.5px] leading-relaxed text-pink-light/80 marker:text-pink"
+      className="my-5 list-decimal space-y-2 pl-6 text-[16.5px] leading-relaxed text-pink-light/80 marker:text-pink"
       {...props}
     />
   ),

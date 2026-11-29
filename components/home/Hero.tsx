@@ -31,7 +31,10 @@ export default function Hero() {
         this is
       </Reveal>
 
-      {/* Display name */}
+      {/*
+        Display name. Each line is its own Reveal (its own stacking context) so
+        the photo can sit between them: SEJAL behind (z-1), VIJAY in front (z-6).
+      */}
       <Reveal
         immediate
         delay={1950}
@@ -41,12 +44,20 @@ export default function Hero() {
         <span className="rotate-[-2deg] font-display text-[clamp(64px,13vw,180px)] font-extrabold tracking-[0.01em] text-pink">
           {first?.toUpperCase()}
         </span>
+      </Reveal>
+
+      <Reveal
+        immediate
+        delay={1950}
+        duration={900}
+        className="relative z-[6] flex flex-col items-center leading-[0.76]"
+      >
         <span className="mt-2 rotate-[2deg] font-display text-[clamp(64px,13vw,180px)] font-extrabold tracking-[0.01em] text-pink">
           {last?.toUpperCase()}
         </span>
       </Reveal>
 
-      {/* Cutout photo, overlapping the name */}
+      {/* Cutout photo (z-5), sandwiched between SEJAL (behind) and VIJAY (in front) */}
       <Reveal
         immediate
         delay={2250}
