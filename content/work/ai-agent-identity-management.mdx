@@ -1,0 +1,77 @@
+---
+title: "AI Agent Identity Management: Governing Non-Human Access Across Enterprise Systems"
+category: "Technical & B2B Writing"
+type: "Thought Leadership"
+description: "Enterprise security thought-leadership piece on the ungoverned access layer created by AI agents, with a practical framework for registry, just-in-time access, and workload identity. Closes with a vendor-positioning section."
+order: 2
+---
+
+Most enterprises can produce a clean list of every employee with access to their finance platform. Very few can produce the same list for the software acting on those employees' behalf. Agents deployed for procurement, ticket triage, sales research, and code review authenticate into those same systems every day. They do it with credentials that were issued in minutes and reviewed almost never.
+
+That asymmetry has become an operational liability. Identity programs built over the last two decades assumed a principal who logs in, does work, and logs out. Agents do none of that. They hold tokens that stay valid, chain calls across connected systems, and keep running long after the pilot that justified them has closed.
+
+What emerges is an access layer that security leadership neither designed nor fully sees. Closing it means treating agent credentials as a distinct identity class with named owners, bounded scopes, and enforced expiry, instead of folding them into a service account model that already struggles.
+
+## The Scale of Machine Identity Sprawl in Modern Enterprises
+
+Non-human identities have become the larger half of the identity estate. Recent industry analysis puts the average ratio near 45 machine identities for every human user, rising toward 144 to 1 in cloud-native environments. The population grew roughly 44% between 2024 and 2025, driven by microservices, SaaS integrations, and now agent frameworks. Each integration arrives with its own key, token, or role, and each one persists until somebody actively removes it.
+
+Agent adoption has compounded that curve. More than a million agents have been created on a single mainstream low-code platform, and analyst projections suggest a third of enterprise applications will embed agentic capability within a few years. Credential exposure has tracked the same trajectory. Public repository scanning found over 28 million hardcoded secrets added during 2025, with AI-specific credentials growing faster than any other category.
+
+## AI Agent Identity Management Against Traditional Access Control
+
+Static non-human identities present a bounded problem. Enumerate them, scope them, rotate them, revoke them. The discipline is tedious but the shape is known. Agents break that shape because their access is not fixed at the moment the credential is issued. An agent that starts a task with narrow permissions can encounter a resource it was not provisioned for, then request a role, acquire a token, or invoke a privileged API through tool calling.
+
+Effective access therefore drifts away from granted access during runtime. Blast radius cannot be calculated at provisioning time, which invalidates the core assumption behind most access review processes. Multi-agent orchestration widens the gap further. A parent agent may spawn dozens of child agents inside one workflow, each holding a short-lived identity with distinct permissions, hierarchical relationships, and a lifespan measured in seconds.
+
+## Ownership Gaps and Privilege Creep in Non-Human Identity Governance
+
+Human identity governance works because HR provides an accountability anchor. Someone joins, moves, or leaves, and the identity follows. Non-human identities have no equivalent anchor. They are created by developers, pipelines, and increasingly by agents themselves, then outlive the project that justified them. Research through 2025 and 2026 suggests around half of organizations report no clear ownership of AI identities, and a similar share of non-human credentials have gone unchanged for more than a year.
+
+Privilege creep follows predictably from that vacuum. Roughly one in twenty non-human identities carries full administrative rights, often long after the workload it served went quiet. Only about a fifth of organizations run a formal offboarding process for API keys. And because agents can escalate at runtime, standing privilege understates what an agent can actually reach on any given day.
+
+## Attack Paths Through Ungoverned AI Agent Access
+
+Adversaries have already operationalized this gap. The most instructive pattern is supply chain amplification, where a single OAuth token issued to an integration layer brokers access to hundreds of downstream environments. One 2025 SaaS integration compromise gave attackers a path into more than 700 customer estates from a single credential set. Third-party and supply chain intrusions now account for close to half of all documented breaches, and shared machine credentials sit at the center of that category.
+
+Two adjacent vectors deserve equal attention from enterprise leadership. Shadow AI puts credentials in developer-controlled environments that never reach a secrets manager or an inventory. Prompt injection turns an agent's legitimate access against its owner, since the credential is valid and the request looks authentic. Breach research has found that the overwhelming majority of organizations suffering AI-related incidents lacked proper AI access controls at the time.
+
+## Compliance Blind Spots in Machine Identity Audits
+
+The major control frameworks were written before autonomous agents held enterprise credentials. SOC 2, ISO 27001, and PCI DSS all address access management, but audit scope in practice defaults to human user accounts and the systems that provision them. Agent credentials created outside the formal IAM stack rarely appear in a user access review, which means they can sit outside the audit boundary entirely.
+
+That creates a specific governance risk for boards and audit committees. An organization can hold current certifications while its fastest-growing identity population remains unmanaged. Regulatory frameworks such as DORA and NIS2 do not distinguish between human and non-human principals, so the exposure exists whether or not the audit surfaces it. Enterprise leaders should be asking their assurance teams to state, explicitly, whether agent identities fell inside scope.
+
+## Building an AI Agent Identity Management Framework
+
+### Agent Registry and Lifecycle Ownership
+
+Every agent credential needs a record holding the owning team, business purpose, systems reached, privilege scope, and review date. That registry becomes the accountability anchor the HR system provides for people. Provisioning should run through infrastructure-as-code and pipeline review so no credential exists outside a lifecycle process.
+
+### Zero Standing Privilege and Just-in-Time Access
+
+Standing broad access for agents should be the documented exception. Just-in-time issuance scoped to a single task, bounded by time, and revoked on completion aligns permission with intent. Attribute and policy-based models suit this better than static role mapping, since they evaluate task context and data sensitivity at request time.
+
+### Cryptographic Workload Identity and Rapid Revocation
+
+Short-lived cryptographic identities tied to verifiable deployment attributes remove the orphaned credential problem at its root. Frameworks such as SPIFFE and SPIRE issue attested, auto-renewing identities instead of static keys. Pair that with pre-authorized revocation triggered by exposure signals, targeting a time-to-revoke measured in minutes.
+
+### Third-Party and Shadow AI Coverage
+
+External agents and vendor integrations belong in the same registry under the same standards, with scoped tokens. Shadow deployment falls when a sanctioned self-service path is genuinely easier than the unsanctioned one.
+
+## Identity Standards Shaping Agentic AI Access Control
+
+The protocol layer is consolidating faster than most governance programs. OAuth 2.1 with PKCE has become the working default for agent-to-tool authorization, token exchange under RFC 8693 supports narrowing a credential as it crosses a boundary, and the IETF WIMSE working group is standardizing workload identity across multi-system environments. Agent-to-agent communication now carries signed agent cards, and the Model Context Protocol roadmap points toward proof-of-possession and workload identity federation for delegation.
+
+Standards availability and standards adoption remain very different things. Scans of public MCP deployments in early 2026 found that authentication enforcement was largely absent, despite the specification supporting it. The practical implication for enterprise architecture is straightforward. Protocol choice matters less than whether delegation is captured, logged, and attributable end to end, from the human principal through every agent hop to the system that acted.
+
+## Halvern Systems: Governing Agent Access With Accountability Built In
+
+Halvern Systems works with enterprises that are past the pilot stage and now carrying an agent population larger than their security teams can manually track. The approach begins with discovery, mapping every service account, API key, OAuth grant, and agent credential across cloud, SaaS, and on-premises estates, then assigning ownership and scope to each one. Halvern Identity Registry establishes the system of record described above. Halvern Access Broker applies just-in-time, task-scoped issuance for agent workloads, while Halvern Workload Trust delivers attested cryptographic identity for containerized and ephemeral agents. For the runtime layer, Halvern Agent Threat Detection baselines agent behavior and flags deviation from expected access patterns, including the anomalies that follow prompt injection.
+
+Coverage extends across the full lifecycle. Assessment and roadmap services help enterprises scope agent identities into audit boundaries and align controls with DORA, NIS2, and existing certification commitments. Migration services move legacy static credentials onto short-lived, attested identity without interrupting production workloads, and managed operations handle rotation, recertification, and revocation on a continuous basis. Engineering teams retain design authority throughout, with Halvern Systems augmenting. That combination lets enterprises adopt agentic AI at pace while keeping one accountable partner responsible for the identity layer underneath it.
+
+---
+
+_Disclaimer: This piece is a writing work sample created for portfolio purposes only. Halvern Systems is a fictional company used to demonstrate a vendor positioning section, and its solution names are illustrative. Nothing here reproduces, adapts, or discloses confidential, proprietary, or client-owned material from any organization. All statistics and technical references are drawn from publicly available industry research and published reports._

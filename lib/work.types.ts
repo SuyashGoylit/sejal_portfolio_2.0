@@ -1,8 +1,8 @@
 /** The three groups the Work Samples index is organised into. */
 export const CATEGORIES = [
-  "Scripts & Copywriting",
-  "Content & Marketing",
-  "Technical & Business Writing",
+  "Technical & B2B Writing",
+  "Blogs & SEO Content",
+  "PR & Brand Communications",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
