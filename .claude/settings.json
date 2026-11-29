@@ -1,0 +1,23 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc --noEmit)",
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "Bash(bash .claude/skills/ready-to-commit/scripts/tree-stamp.sh:*)",
+      "Bash(bash .claude/skills/ready-to-commit/scripts/smoke.sh:*)",
+      "Bash(node .claude/skills/ready-to-commit/scripts/check-content.mjs:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git branch --show-current)"
+    ]
+  }
+}
