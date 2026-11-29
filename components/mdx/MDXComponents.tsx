@@ -25,7 +25,7 @@ export const mdxComponents = {
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
     <p
-      className="my-5 text-[16.5px] leading-relaxed text-pink-light/80"
+      className="my-5 text-justify text-[16.5px] leading-relaxed text-pink-light/80"
       {...props}
     />
   ),
@@ -55,7 +55,7 @@ export const mdxComponents = {
     />
   ),
   li: (props: ComponentPropsWithoutRef<"li">) => (
-    <li className="pl-1 [&>ul]:mt-2 [&>ul]:mb-0" {...props} />
+    <li className="pl-1 text-justify [&>ul]:mt-2 [&>ul]:mb-0" {...props} />
   ),
   a: ({ href = "#", ...props }: ComponentPropsWithoutRef<"a">) => {
     const external = href.startsWith("http");
