@@ -51,29 +51,29 @@ export default async function WorkDetailPage({
 
   return (
     <>
-      <section className="bg-navy px-6 pb-[70px] pt-[90px] md:px-12">
+      <section className="bg-paper px-6 pb-[70px] pt-[90px] md:px-12">
         <div className="mx-auto max-w-[760px]">
           <div className="mb-6 flex items-center justify-between gap-4">
             <Link
               href="/work"
-              className="inline-block text-[13px] font-semibold uppercase tracking-[0.1em] text-pink-light no-underline hover:text-pink"
+              className="inline-block text-[13px] font-semibold uppercase tracking-[0.1em] text-ink no-underline hover:text-accent"
             >
               &larr; Back to Work Samples
             </Link>
             <DownloadPdfButton slug={slug} title={meta.title} />
           </div>
           <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className="inline-block bg-pink px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-navy">
+            <span className="inline-block bg-accent px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-paper">
               {meta.type}
             </span>
-            <span className="text-[13px] uppercase tracking-[0.14em] text-pink-light">
+            <span className="text-[13px] uppercase tracking-[0.14em] text-ink">
               {meta.category}
             </span>
           </div>
-          <h1 className="m-0 font-serif text-4xl font-medium italic leading-tight text-pink-light md:text-5xl">
+          <h1 className="m-0 font-serif text-4xl font-medium italic leading-tight text-ink md:text-5xl">
             {meta.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-pink-light">
+          <p className="mt-4 text-base leading-relaxed text-ink">
             {meta.description}
           </p>
         </div>
@@ -88,7 +88,7 @@ export default async function WorkDetailPage({
               href={meta.externalUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-12 inline-block bg-pink px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-navy no-underline transition-colors hover:bg-pink-light"
+              className="mt-12 inline-block bg-accent px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-paper no-underline transition-colors hover:bg-accent-strong"
             >
               Read the original &rarr;
             </a>

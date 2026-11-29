@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette — romantic cream + raspberry (token names are legacy).
-     navy* = cream/blush surfaces, pink* = raspberry ink. Ref: nextpure set. */
-  --color-navy: #f7e6cd; /* page background — cream (#F7E6CD) */
-  --color-navy-hover: #f0d8b4; /* card / link hover — deeper cream */
-  --color-navy-muted: #eccabf; /* alternate skill-tag background — blush (#ECCABF) */
-  --color-pink: #a8465a; /* accent / inverted-band background — deep raspberry */
-  --color-pink-light: #b55163; /* primary text / ink — raspberry (#B55163) */
+  /* Palette — semantic tokens. Default: Mulberry & Oat.
+     Text uses `ink` (faded text never below /70, for WCAG AA);
+     `accent` is reserved for emphasis: name, rules, tags, buttons, links. */
+  --color-paper: #f6f1ea; /* page background — oat */
+  --color-surface: #ede5da; /* card / hover surface */
+  --color-soft: #e9d6d2; /* quiet fills — photo mat */
+  --color-ink: #2a1e2c; /* text + footer band — aubergine black */
+  --color-accent: #8c2f4b; /* accent — mulberry */
+  --color-accent-strong: #72253d; /* accent hover */
 
   /* Font families — resolve to the next/font CSS variables set in layout.tsx */
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -16,26 +18,140 @@
   --font-hand: var(--font-caveat), cursive;
 }
 
+/* TEMP (palette exploration): alternate palettes, toggled by the dev-only
+   ThemeSwitcher via <html data-theme="…">. Remove once a palette is chosen. */
+[data-theme="original"] {
+  /* the previous cream + raspberry palette, for comparison */
+  --color-paper: #f7e6cd;
+  --color-surface: #f0d8b4;
+  --color-soft: #eccabf;
+  --color-ink: #b55163;
+  --color-accent: #a8465a;
+  --color-accent-strong: #b55163;
+}
+
+[data-theme="forest"] {
+  --color-paper: #f4f1ea;
+  --color-surface: #eae5da;
+  --color-soft: #dde5dc;
+  --color-ink: #1e2a24;
+  --color-accent: #2f5d4e;
+  --color-accent-strong: #24493d;
+}
+
+[data-theme="rosewood"] {
+  --color-paper: #f8edea;
+  --color-surface: #f1dfda;
+  --color-soft: #ebcfcb;
+  --color-ink: #3a1f27;
+  --color-accent: #9c3f52;
+  --color-accent-strong: #823446;
+}
+
+[data-theme="lavender"] {
+  --color-paper: #ece8f3;
+  --color-surface: #e1dbec;
+  --color-soft: #d6cde6;
+  --color-ink: #241e33;
+  --color-accent: #5b3e96;
+  --color-accent-strong: #47307a;
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --color-paper: #141b2d;
+  --color-surface: #1c2540;
+  --color-soft: #26304f;
+  --color-ink: #ede6da;
+  --color-accent: #e8a87c;
+  --color-accent-strong: #f0be9a;
+}
+
+[data-theme="espresso"] {
+  color-scheme: dark;
+  --color-paper: #1e1714;
+  --color-surface: #2a201b;
+  --color-soft: #3a2c25;
+  --color-ink: #f3e9dc;
+  --color-accent: #d9a441;
+  --color-accent-strong: #e6b95e;
+}
+
+[data-theme="teal"] {
+  color-scheme: dark;
+  --color-paper: #0f2a2e;
+  --color-surface: #16373c;
+  --color-soft: #1e464c;
+  --color-ink: #e8f0ec;
+  --color-accent: #f2a65a;
+  --color-accent-strong: #f6bc80;
+}
+
+[data-theme="charcoal"] {
+  color-scheme: dark;
+  --color-paper: #1f1f23;
+  --color-surface: #2a2a30;
+  --color-soft: #36363e;
+  --color-ink: #f1eee9;
+  --color-accent: #ff7a5c;
+  --color-accent-strong: #ff957c;
+}
+
+[data-theme="aubergine"] {
+  color-scheme: dark;
+  --color-paper: #1f1423;
+  --color-surface: #2b1d31;
+  --color-soft: #3a2841;
+  --color-ink: #f2e8ee;
+  --color-accent: #e78ba8;
+  --color-accent-strong: #efa6bd;
+}
+
+[data-theme="merlot"] {
+  color-scheme: dark;
+  --color-paper: #241216;
+  --color-surface: #321a20;
+  --color-soft: #43232b;
+  --color-ink: #f5eae2;
+  --color-accent: #e8c59a;
+  --color-accent-strong: #f0d5b2;
+}
+
+[data-theme="indigo"] {
+  color-scheme: dark;
+  --color-paper: #17152b;
+  --color-surface: #211e3a;
+  --color-soft: #2c284b;
+  --color-ink: #ece9f6;
+  --color-accent: #b9a4f0;
+  --color-accent-strong: #cbbaf5;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-navy);
-  color: var(--color-pink-light);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
 @layer base {
   a {
-    color: var(--color-pink-light);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }
 
 ::selection {
-  background: var(--color-pink);
-  color: var(--color-navy);
+  background: var(--color-accent);
+  color: var(--color-paper);
 }
 
 /* Honour reduced-motion: reveal elements appear instantly, no transition. */

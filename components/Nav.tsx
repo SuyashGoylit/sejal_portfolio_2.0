@@ -26,22 +26,22 @@ export default function Nav() {
   return (
     <div className="fixed inset-x-0 top-3 z-50 flex justify-center px-4">
       <nav
-        className={`flex items-center gap-2 rounded-full border border-pink/30 backdrop-blur transition-all duration-300 sm:gap-4 ${
+        className={`flex items-center gap-2 rounded-full border border-accent/30 backdrop-blur transition-all duration-300 sm:gap-4 ${
           scrolled
-            ? "bg-navy/80 px-4 py-2 shadow-xl shadow-black/10 backdrop-blur-lg sm:px-5"
-            : "bg-navy/50 px-4 py-3 shadow-lg shadow-black/5 backdrop-blur-sm sm:px-6"
+            ? "bg-paper/80 px-4 py-2 shadow-xl shadow-black/10 backdrop-blur-lg sm:px-5"
+            : "bg-paper/50 px-4 py-3 shadow-lg shadow-black/5 backdrop-blur-sm sm:px-6"
         }`}
       >
         <Link
           href="/"
-          className="font-serif text-xl font-semibold italic text-pink-light no-underline"
+          className="font-serif text-xl font-semibold italic text-ink no-underline"
         >
           {site.name}
         </Link>
 
         <span
           aria-hidden
-          className="mx-1 hidden h-4 w-px bg-pink/20 sm:block"
+          className="mx-1 hidden h-4 w-px bg-accent/20 sm:block"
         />
 
         <div className="flex items-center gap-1">
@@ -54,8 +54,8 @@ export default function Nav() {
                 aria-current={active ? "page" : undefined}
                 className={`rounded-full px-3 py-1.5 text-sm tracking-[0.04em] no-underline transition-colors ${
                   active
-                    ? "bg-pink/15 font-semibold text-pink"
-                    : "font-medium text-pink-light/80 hover:bg-pink/10 hover:text-pink-light"
+                    ? "bg-accent/15 font-semibold text-accent"
+                    : "font-medium text-ink/80 hover:bg-accent/10 hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -66,7 +66,7 @@ export default function Nav() {
 
         <Link
           href="/#contact"
-          className="ml-1 hidden rounded-full bg-pink px-4 py-2 text-sm font-semibold text-navy no-underline transition-colors hover:bg-pink-light sm:inline-flex"
+          className="ml-1 hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-paper no-underline transition-colors hover:bg-accent-strong sm:inline-flex"
         >
           Get in Touch
         </Link>
