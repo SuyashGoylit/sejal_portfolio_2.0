@@ -28,7 +28,7 @@ export const site = {
   },
   /** Primary nav links (the "Get in Touch" CTA is rendered separately). */
   nav: [
-    { label: "About", href: "/about" },
     { label: "Work Samples", href: "/work" },
+    { label: "About", href: "/about" },
   ] satisfies NavLink[],
 } as const;
