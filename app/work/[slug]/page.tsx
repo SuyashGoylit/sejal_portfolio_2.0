@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import { getWorkBySlug, getWorkSlugs } from "@/lib/work";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
+import DownloadPdfButton from "@/components/work/DownloadPdfButton";
 
 export const dynamicParams = false;
 
@@ -52,12 +53,15 @@ export default async function WorkDetailPage({
     <>
       <section className="bg-navy px-6 pb-[70px] pt-[90px] md:px-12">
         <div className="mx-auto max-w-[760px]">
-          <Link
-            href="/work"
-            className="mb-6 inline-block text-[13px] font-semibold uppercase tracking-[0.1em] text-pink-light no-underline hover:text-pink"
-          >
-            &larr; Back to Work Samples
-          </Link>
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <Link
+              href="/work"
+              className="inline-block text-[13px] font-semibold uppercase tracking-[0.1em] text-pink-light no-underline hover:text-pink"
+            >
+              &larr; Back to Work Samples
+            </Link>
+            <DownloadPdfButton slug={slug} title={meta.title} />
+          </div>
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <span className="inline-block bg-pink px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-navy">
               {meta.type}

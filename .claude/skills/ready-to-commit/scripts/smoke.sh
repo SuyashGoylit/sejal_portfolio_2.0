@@ -4,7 +4,7 @@
 # Starts `next start` on a private port (default 3100) so the user's dev server
 # on 3000 is never touched, checks every route returns the expected status (and
 # that each work sample page contains its title), then kills only the server it
-# started.
+# started. Each sample's /pdf download is checked too.
 #
 # Usage: smoke.sh [repo-dir]   env: SMOKE_PORT (default 3100)
 set -uo pipefail
@@ -62,6 +62,21 @@ sys.exit(0 if sys.argv[2] in page else 1)' "$tmp_html" "$needle"; then
   printf '%-48s %s  %s\n' "$path" "$want" "$result"
 }
 
+check_pdf() { # check_pdf <path> — 200, application/pdf, body starts with %PDF
+  local path="$1" got ctype result="ok"
+  got="$(curl -s -o "$tmp_html" -w '%{http_code} %{content_type}' "$base$path")"
+  ctype="${got#* }"; got="${got%% *}"
+  if [ "$got" != "200" ]; then
+    result="FAIL (got $got)"
+  elif [ "${ctype%%;*}" != "application/pdf" ]; then
+    result="FAIL (content-type $ctype)"
+  elif [ "$(head -c 4 "$tmp_html")" != "%PDF" ]; then
+    result="FAIL (body is not a PDF)"
+  fi
+  [ "$result" = "ok" ] || fail=1
+  printf '%-48s %s  %s\n' "$path" "pdf" "$result"
+}
+
 check / 200
 check /about 200
 check /work 200
@@ -72,8 +87,10 @@ const { createRequire } = require("node:module");
 const matter = createRequire(process.cwd() + "/package.json")("gray-matter");
 process.stdout.write(String(matter.read(process.argv[1]).data.title ?? ""));' "$f")"
   check "/work/$slug" 200 "$title"
+  check_pdf "/work/$slug/pdf"
 done
 check /work/does-not-exist-smoke 404
+check /work/does-not-exist-smoke/pdf 404
 
 if [ "$fail" -eq 0 ]; then echo "smoke: PASS"; else echo "smoke: FAIL"; fi
 exit "$fail"
