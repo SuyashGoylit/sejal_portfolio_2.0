@@ -2,9 +2,9 @@ import { site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-navy/25 bg-pink px-6 py-8 md:px-12">
+    <footer className="bg-ink px-6 py-8 md:px-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <span className="text-[13px] text-navy/70">
+        <span className="text-[15px] text-paper/70">
           &copy; {site.copyrightYear} {site.name}
         </span>
 
@@ -14,7 +14,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="inline-flex items-center gap-2 text-[13px] text-navy transition-colors hover:text-navy/70"
+            className="inline-flex items-center gap-2 text-[15px] text-paper transition-colors hover:text-paper/70 focus-visible:outline-paper"
           >
             <svg
               aria-hidden
@@ -32,7 +32,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="Email"
-            className="inline-flex items-center gap-2 text-[13px] text-navy transition-colors hover:text-navy/70"
+            className="inline-flex items-center gap-2 text-[15px] text-paper transition-colors hover:text-paper/70 focus-visible:outline-paper"
           >
             <svg
               aria-hidden

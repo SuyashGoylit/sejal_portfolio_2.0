@@ -18,8 +18,8 @@ export default function AboutPage() {
 
       <section className="mx-auto grid max-w-[1100px] gap-16 px-6 pb-[100px] pt-[90px] md:grid-cols-[320px_1fr] md:px-12">
         <Reveal>
-          {/* Pink block acts as a mat around the photo, which fills the inset. */}
-          <div className="aspect-[4/5] w-full bg-pink p-5">
+          {/* Soft block acts as a mat around the photo, which fills the inset. */}
+          <div className="aspect-[4/5] w-full bg-soft p-5">
             <Image
               src="/images/sejal-about.jpg"
               alt={site.name}
@@ -35,14 +35,14 @@ export default function AboutPage() {
           <Reveal
             as="p"
             delay={120}
-            className="m-0 mb-7 max-w-[620px] font-serif text-[28px] italic leading-[1.4] text-pink-light"
+            className="m-0 mb-7 max-w-[620px] font-serif text-[28px] italic leading-[1.4] text-ink"
           >
             {about.lede}
           </Reveal>
           <Reveal
             as="p"
             delay={220}
-            className="m-0 max-w-[620px] text-base leading-[1.7] text-pink-light/75"
+            className="m-0 max-w-[620px] text-base leading-[1.7] text-ink/75"
           >
             {about.body}
           </Reveal>

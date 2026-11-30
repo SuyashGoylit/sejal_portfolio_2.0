@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Newsreader, Baloo_2, Caveat } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -48,6 +48,10 @@ export const metadata: Metadata = {
     "documentation",
     "portfolio",
   ],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#17152b",
 };
 
 export default function RootLayout({

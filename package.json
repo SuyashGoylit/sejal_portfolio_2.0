@@ -11,7 +11,7 @@
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",
     "gray-matter": "^4.0.3",
-    "next": "^16.1.2",
+    "next": "^16.4.6",
     "next-mdx-remote": "^6.0.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
@@ -27,7 +27,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.1.2",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
