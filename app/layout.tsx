@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Newsreader, Baloo_2, Caveat } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import ThemeSwitcher from "@/components/dev/ThemeSwitcher";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -51,6 +50,10 @@ export const metadata: Metadata = {
   ],
 };
 
+export const viewport: Viewport = {
+  themeColor: "#17152b",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -68,9 +71,6 @@ export default function RootLayout({
         <Nav />
         {children}
         <Footer />
-        {/* TEMP: palette exploration — local dev + Vercel previews, never production. */}
-        {(process.env.NODE_ENV === "development" ||
-          process.env.VERCEL_ENV === "preview") && <ThemeSwitcher />}
       </body>
     </html>
   );
