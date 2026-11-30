@@ -15,12 +15,12 @@ export default function PageHero({
   description?: ReactNode;
 }) {
   return (
-    <section className="bg-navy px-6 pb-[70px] pt-[90px] md:px-12">
+    <section className="bg-paper px-6 pb-[70px] pt-[90px] md:px-12">
       <div className="mx-auto max-w-[1100px]">
         <Reveal
           immediate
           delay={0}
-          className="mb-4 text-[13px] uppercase tracking-[0.18em] text-pink"
+          className="mb-4 text-[13px] uppercase tracking-[0.18em] text-accent"
         >
           {eyebrow}
         </Reveal>
@@ -28,7 +28,7 @@ export default function PageHero({
           as="h1"
           immediate
           delay={120}
-          className="m-0 max-w-[700px] font-serif text-5xl font-medium italic text-pink-light md:text-[56px]"
+          className="m-0 max-w-[700px] font-serif text-5xl font-medium italic text-ink md:text-[56px]"
         >
           {title}
         </Reveal>
@@ -37,7 +37,7 @@ export default function PageHero({
             as="p"
             immediate
             delay={240}
-            className="mt-4 max-w-[560px] text-[17px] leading-[1.6] text-pink-light"
+            className="mt-4 max-w-[560px] text-[17px] leading-[1.6] text-ink"
           >
             {description}
           </Reveal>

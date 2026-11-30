@@ -67,7 +67,7 @@ export default function GreetingIntro() {
       ref={ref}
       data-reveal
       style={{ transform, opacity, transition, willChange: "transform, opacity" }}
-      className="absolute left-[6%] top-24 z-[6] max-w-[250px] font-hand text-[26px] font-semibold leading-snug text-pink-light"
+      className="absolute left-[6%] top-24 z-[6] max-w-[250px] font-hand text-[26px] font-semibold leading-snug text-ink"
     >
       Hi, since you&apos;re new here, let me be your guide.
     </div>

@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette — romantic cream + raspberry (token names are legacy).
-     navy* = cream/blush surfaces, pink* = raspberry ink. Ref: nextpure set. */
-  --color-navy: #f7e6cd; /* page background — cream (#F7E6CD) */
-  --color-navy-hover: #f0d8b4; /* card / link hover — deeper cream */
-  --color-navy-muted: #eccabf; /* alternate skill-tag background — blush (#ECCABF) */
-  --color-pink: #a8465a; /* accent / inverted-band background — deep raspberry */
-  --color-pink-light: #b55163; /* primary text / ink — raspberry (#B55163) */
+  /* Palette — semantic tokens. Default: Indigo & Lilac (dark).
+     Text uses `ink` (faded text never below /70, for WCAG AA);
+     `accent` is reserved for emphasis: name, rules, tags, buttons, links. */
+  --color-paper: #17152b; /* page background — deep indigo */
+  --color-surface: #211e3a; /* card / hover surface */
+  --color-soft: #2c284b; /* quiet fills — photo mat */
+  --color-ink: #ece9f6; /* text + footer band — lilac white */
+  --color-accent: #b9a4f0; /* accent — lilac */
+  --color-accent-strong: #cbbaf5; /* accent hover */
 
   /* Font families — resolve to the next/font CSS variables set in layout.tsx */
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -17,25 +19,31 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-navy);
-  color: var(--color-pink-light);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
 @layer base {
   a {
-    color: var(--color-pink-light);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }
 
 ::selection {
-  background: var(--color-pink);
-  color: var(--color-navy);
+  background: var(--color-accent);
+  color: var(--color-paper);
 }
 
 /* Honour reduced-motion: reveal elements appear instantly, no transition. */

@@ -5,7 +5,7 @@ export default function DownloadPdfButton({ slug, title }: { slug: string; title
       href={`/work/${slug}/pdf`}
       download={`sejal-vijay-${slug}.pdf`}
       aria-label={`Download PDF: ${title}`}
-      className="inline-flex shrink-0 items-center gap-2 bg-pink px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-navy no-underline transition-colors hover:bg-pink-light"
+      className="inline-flex shrink-0 items-center gap-2 bg-accent px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-paper no-underline transition-colors hover:bg-accent-strong"
     >
       <svg
         aria-hidden="true"
