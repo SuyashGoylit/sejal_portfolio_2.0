@@ -15,7 +15,7 @@ export default function PageHero({
   description?: ReactNode;
 }) {
   return (
-    <section className="bg-paper px-6 pb-[70px] pt-[90px] md:px-12">
+    <section className="bg-paper px-6 pb-12 pt-20 md:px-12 md:pb-[70px] md:pt-[90px]">
       <div className="mx-auto max-w-[1100px]">
         <Reveal
           immediate
@@ -28,7 +28,7 @@ export default function PageHero({
           as="h1"
           immediate
           delay={120}
-          className="m-0 max-w-[700px] font-serif text-5xl font-medium italic text-ink md:text-[56px]"
+          className="m-0 max-w-[700px] font-serif text-4xl font-medium italic text-ink md:text-[56px]"
         >
           {title}
         </Reveal>

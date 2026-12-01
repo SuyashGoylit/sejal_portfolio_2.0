@@ -26,6 +26,8 @@ export const site = {
     tagline: "Open to opportunities and conversations.",
     cta: "Say Hello",
   },
+  /** Hero button to the work samples (Claude-written copy, pending Sejal's OK). */
+  heroCta: { label: "See my work", href: "/work" },
   /** Primary nav links (the "Get in Touch" CTA is rendered separately). */
   nav: [
     { label: "Work Samples", href: "/work" },
