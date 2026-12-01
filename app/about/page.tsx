@@ -16,10 +16,10 @@ export default function AboutPage() {
     <>
       <PageHero eyebrow="The Person Behind the Words" title="About Me" />
 
-      <section className="mx-auto grid max-w-[1100px] gap-16 px-6 pb-[100px] pt-[90px] md:grid-cols-[320px_1fr] md:px-12">
+      <section className="mx-auto grid max-w-[1100px] gap-10 px-6 pb-20 pt-14 md:grid-cols-[320px_1fr] md:gap-16 md:px-12 md:pb-[100px] md:pt-[90px]">
         <Reveal>
           {/* Soft block acts as a mat around the photo, which fills the inset. */}
-          <div className="aspect-[4/5] w-full bg-soft p-5">
+          <div className="mx-auto aspect-[4/5] w-full max-w-[360px] bg-soft p-5 md:max-w-none">
             <Image
               src="/images/sejal-about.jpg"
               alt={site.name}
@@ -35,7 +35,7 @@ export default function AboutPage() {
           <Reveal
             as="p"
             delay={120}
-            className="m-0 mb-7 max-w-[620px] font-serif text-[28px] italic leading-[1.4] text-ink"
+            className="m-0 mb-7 max-w-[620px] font-serif text-[22px] italic leading-[1.4] md:text-[28px] text-ink"
           >
             {about.lede}
           </Reveal>

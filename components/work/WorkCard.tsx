@@ -5,7 +5,7 @@ export default function WorkCard({ work }: { work: WorkMeta }) {
   return (
     <Link
       href={`/work/${work.slug}`}
-      className="flex h-full min-h-[260px] flex-col justify-between gap-7 bg-paper p-8 text-ink no-underline transition-colors hover:bg-surface"
+      className="flex h-full min-h-[220px] flex-col justify-between gap-7 bg-paper p-6 md:min-h-[260px] md:p-8 text-ink no-underline transition-colors hover:bg-surface"
     >
       <div>
         <span className="mb-[18px] inline-block bg-accent px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-paper">

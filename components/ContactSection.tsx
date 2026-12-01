@@ -5,13 +5,13 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-[1100px] scroll-mt-24 px-6 pb-[120px] pt-[80px] text-center md:px-12"
+      className="mx-auto max-w-[1100px] scroll-mt-24 px-6 pb-20 pt-12 text-center md:px-12 md:pb-[120px] md:pt-[80px]"
     >
       <Reveal>
         <div className="mb-3 text-[13px] uppercase tracking-[0.18em] text-ink/70">
           {site.contact.eyebrow}
         </div>
-        <h2 className="mx-auto m-0 max-w-[620px] font-serif text-[42px] font-medium italic leading-tight text-ink">
+        <h2 className="mx-auto m-0 max-w-[620px] font-serif text-[32px] font-medium italic leading-tight text-ink md:text-[42px]">
           {site.contact.tagline}
         </h2>
         <div className="mx-auto mt-5 h-2.5 w-[60px] bg-accent" />
