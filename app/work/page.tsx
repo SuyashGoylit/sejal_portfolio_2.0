@@ -21,16 +21,16 @@ export default function WorkSamplesPage() {
         description="A running archive of my writing, grouped by the kind of work."
       />
 
-      <div className="mx-auto max-w-[1100px] px-6 pb-[120px] pt-[90px] md:px-12">
+      <div className="mx-auto max-w-[1100px] px-6 pb-20 pt-14 md:px-12 md:pb-[120px] md:pt-[90px]">
         {groups.map((group) => (
           <section key={group.category} className="mb-16 last:mb-0">
             <Reveal className="mb-6 flex items-baseline gap-[18px]">
-              <h2 className="m-0 font-serif text-[28px] font-medium text-ink">
+              <h2 className="m-0 font-serif text-[24px] font-medium text-ink md:text-[28px]">
                 {group.category}
               </h2>
               <div className="h-2 w-[44px] bg-accent" />
             </Reveal>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[2px] bg-ink/15">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-[2px] bg-ink/15">
               {group.items.map((work, i) => (
                 <Reveal as="div" key={work.slug} delay={i * 80} className="h-full">
                   <WorkCard work={work} />

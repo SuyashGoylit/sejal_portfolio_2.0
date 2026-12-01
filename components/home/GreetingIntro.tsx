@@ -21,8 +21,8 @@ export default function GreetingIntro() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setPhase("settled");
-      return;
+      const id = requestAnimationFrame(() => setPhase("settled"));
+      return () => cancelAnimationFrame(id);
     }
 
     // Measure the (un-transformed) resting rect and find the delta to viewport center.
@@ -67,7 +67,7 @@ export default function GreetingIntro() {
       ref={ref}
       data-reveal
       style={{ transform, opacity, transition, willChange: "transform, opacity" }}
-      className="absolute left-[6%] top-24 z-[6] max-w-[250px] font-hand text-[26px] font-semibold leading-snug text-ink"
+      className="relative z-[6] mx-auto mb-6 max-w-[260px] font-hand text-[22px] font-semibold leading-snug text-ink md:absolute md:left-[6%] md:top-24 md:mx-0 md:mb-0 md:max-w-[250px] md:text-[26px]"
     >
       Hi, since you&apos;re new here, let me be your guide.
     </div>

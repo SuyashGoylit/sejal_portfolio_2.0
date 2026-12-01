@@ -51,9 +51,9 @@ export default async function WorkDetailPage({
 
   return (
     <>
-      <section className="bg-paper px-6 pb-[70px] pt-[90px] md:px-12">
+      <section className="bg-paper px-6 pb-12 pt-20 md:px-12 md:pb-[70px] md:pt-[90px]">
         <div className="mx-auto max-w-[760px]">
-          <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/work"
               className="inline-block text-[13px] font-semibold uppercase tracking-[0.1em] text-ink no-underline hover:text-accent"
@@ -79,7 +79,7 @@ export default async function WorkDetailPage({
         </div>
       </section>
 
-      <article className="px-6 pb-[120px] pt-16 md:px-12">
+      <article className="px-6 pb-20 pt-12 md:px-12 md:pb-[120px] md:pt-16">
         <div className="mx-auto max-w-[760px]">
           {content}
 
