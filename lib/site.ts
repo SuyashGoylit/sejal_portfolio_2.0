@@ -6,6 +6,8 @@
 export type NavLink = {
   label: string;
   href: string;
+  /** Shorter label shown on narrow screens. */
+  short?: string;
 };
 
 export const site = {
@@ -28,9 +30,9 @@ export const site = {
   },
   /** Hero button to the work samples (Claude-written copy, pending Sejal's OK). */
   heroCta: { label: "See my work", href: "/work" },
-  /** Primary nav links (the "Get in Touch" CTA is rendered separately). */
+  /** Primary nav links (Nav adds the Home and Contact tabs around these). */
   nav: [
-    { label: "Work Samples", href: "/work" },
+    { label: "Work Samples", href: "/work", short: "Work" },
     { label: "About", href: "/about" },
   ] satisfies NavLink[],
 } as const;
