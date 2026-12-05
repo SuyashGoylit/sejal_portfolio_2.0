@@ -89,6 +89,7 @@ process.stdout.write(String(matter.read(process.argv[1]).data.title ?? ""));' "$
   check "/work/$slug" 200 "$title"
   check_pdf "/work/$slug/pdf"
 done
+check_pdf /sejal-vijay-resume.pdf
 check /work/does-not-exist-smoke 404
 check /work/does-not-exist-smoke/pdf 404
 

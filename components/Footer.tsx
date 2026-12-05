@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DownloadIcon from "@/components/DownloadIcon";
 import { site } from "@/lib/site";
 
 export default function Footer() {
@@ -62,6 +63,16 @@ export default function Footer() {
               <path d="m3 7 9 6 9-6" />
             </svg>
             Email
+          </a>
+
+          <a
+            href={site.resume.href}
+            download={site.resume.filename}
+            aria-label={`Download ${site.name}'s resume (PDF)`}
+            className="inline-flex items-center gap-2 text-[15px] text-paper transition-colors hover:text-paper/70 focus-visible:outline-paper"
+          >
+            <DownloadIcon className="h-4 w-4" />
+            Resume
           </a>
         </div>
       </div>

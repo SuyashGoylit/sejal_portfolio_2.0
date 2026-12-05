@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import ResumeButton from "@/components/ResumeButton";
 import { experience } from "@/lib/experience";
 
 // Static column-count classes so Tailwind's scanner keeps them (no dynamic strings).
@@ -48,6 +49,11 @@ export default function ExperienceList() {
           </Reveal>
         ))}
       </ol>
+
+      {/* Fades in just after the last role's stagger. */}
+      <Reveal delay={120 + experience.length * 90} className="mt-12 text-center md:mt-16">
+        <ResumeButton />
+      </Reveal>
     </section>
   );
 }
