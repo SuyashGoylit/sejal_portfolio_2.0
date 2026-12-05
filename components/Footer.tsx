@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-ink px-6 py-8 md:px-12">
       <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:flex md:items-center md:justify-between md:gap-4">
-        {/* Mobile only: the page links live here since the mobile nav is just a menu button */}
+        {/* Mobile only: the page links, repeated at the bottom of the page */}
         <nav aria-label="Footer" className="flex flex-col items-start gap-3 md:hidden">
           {site.nav.map((link) => (
             <Link
@@ -18,7 +18,7 @@ export default function Footer() {
           ))}
         </nav>
 
-        <span className="order-last col-span-2 text-center text-[15px] text-paper/70 md:order-none md:text-left">
+        <span className="order-last col-span-2 text-left text-[15px] text-paper/70 md:order-none">
           &copy; {site.copyrightYear} {site.name}
         </span>
 
