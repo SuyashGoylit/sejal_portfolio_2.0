@@ -22,7 +22,7 @@ export default function ContactSection() {
           href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`}
           target="_blank"
           rel="noreferrer"
-          className="mt-8 inline-block border border-accent px-[26px] py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-accent no-underline transition-colors hover:bg-accent hover:text-paper"
+          className="mt-8 inline-block border border-accent px-5 py-3 text-sm font-semibold uppercase tracking-[0.04em] text-accent no-underline transition-colors hover:bg-accent hover:text-paper"
         >
           {site.contact.cta}
         </a>
