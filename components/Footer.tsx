@@ -1,6 +1,32 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import DownloadIcon from "@/components/DownloadIcon";
 import { site } from "@/lib/site";
+
+/**
+ * Resume download link. Rendered twice with complementary visibility: in the
+ * left column on mobile (text only, after Work Samples), first in the right-hand
+ * row on desktop (with the download icon, like LinkedIn / Email).
+ */
+function ResumeLink({
+  className,
+  icon = true,
+}: {
+  className: string;
+  icon?: boolean;
+}) {
+  return (
+    <a
+      href={site.resume.href}
+      download={site.resume.filename}
+      aria-label={`Download ${site.name}'s resume (PDF)`}
+      className={`items-center gap-2 text-[15px] text-paper no-underline transition-colors hover:text-paper/70 focus-visible:outline-paper ${className}`}
+    >
+      {icon && <DownloadIcon className="h-4 w-4" />}
+      {site.resume.label}
+    </a>
+  );
+}
 
 export default function Footer() {
   return (
@@ -8,14 +34,19 @@ export default function Footer() {
       <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:flex md:items-center md:justify-between md:gap-4">
         {/* Mobile only: the page links, repeated at the bottom of the page */}
         <nav aria-label="Footer" className="flex flex-col items-start gap-3 md:hidden">
-          {site.nav.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[15px] font-medium text-paper no-underline transition-colors hover:text-paper/70 focus-visible:outline-paper"
-            >
-              {link.label}
-            </Link>
+          {site.nav.map((link, i) => (
+            <Fragment key={link.href}>
+              <Link
+                href={link.href}
+                className="text-[15px] font-medium text-paper no-underline transition-colors hover:text-paper/70 focus-visible:outline-paper"
+              >
+                {link.label}
+              </Link>
+              {/* Resume sits between Work Samples and About. */}
+              {i === 0 && (
+                <ResumeLink className="inline-flex font-medium" icon={false} />
+              )}
+            </Fragment>
           ))}
         </nav>
 
@@ -24,6 +55,8 @@ export default function Footer() {
         </span>
 
         <div className="flex flex-col items-end gap-3 md:flex-row md:items-center md:gap-6">
+          <ResumeLink className="hidden md:inline-flex" />
+
           <a
             href={site.linkedin.href}
             target="_blank"
@@ -63,16 +96,6 @@ export default function Footer() {
               <path d="m3 7 9 6 9-6" />
             </svg>
             Email
-          </a>
-
-          <a
-            href={site.resume.href}
-            download={site.resume.filename}
-            aria-label={`Download ${site.name}'s resume (PDF)`}
-            className="inline-flex items-center gap-2 text-[15px] text-paper transition-colors hover:text-paper/70 focus-visible:outline-paper"
-          >
-            <DownloadIcon className="h-4 w-4" />
-            Resume
           </a>
         </div>
       </div>

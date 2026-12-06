@@ -36,7 +36,7 @@ export const site = {
    * next.config.ts sends it as an attachment, keyed on this href.
    */
   resume: {
-    label: "Download Resume",
+    label: "Resume",
     href: "/sejal-vijay-resume.pdf",
     filename: "Sejal-Vijay-Resume.pdf",
   },
