@@ -94,7 +94,7 @@ export default function Hero() {
       >
         <Link
           href={site.heroCta.href}
-          className="inline-block border border-accent px-[26px] py-3.5 text-sm font-semibold uppercase tracking-[0.04em] text-accent no-underline transition-colors hover:bg-accent hover:text-paper"
+          className="inline-block border border-accent px-5 py-3 text-sm font-semibold uppercase tracking-[0.04em] text-accent no-underline transition-colors hover:bg-accent hover:text-paper"
         >
           {site.heroCta.label} &rarr;
         </Link>
